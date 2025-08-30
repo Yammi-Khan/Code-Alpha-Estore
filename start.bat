@@ -1,0 +1,9 @@
+@echo off
+echo 🚀 Starting CodeAlpha E-Store...
+echo.
+echo 📦 Installing dependencies if needed...
+call npm run install-all
+echo.
+echo 🎯 Starting both frontend and backend...
+call npm start
+pause
