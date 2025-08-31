@@ -45,7 +45,13 @@ const Products = () => {
       setLoading(true);
       setError(null);
       
+      console.log('🔄 Fetching products...');
+      console.log('   API URL:', `${config.API_BASE_URL}${config.API_ENDPOINTS.PRODUCTS}`);
+      
       const response = await fetch(`${config.API_BASE_URL}${config.API_ENDPOINTS.PRODUCTS}`);
+      
+      console.log('📡 Response status:', response.status);
+      console.log('📡 Response ok:', response.ok);
       
       if (!response.ok) {
         const errorData = await response.json().catch(() => ({}));
@@ -53,16 +59,18 @@ const Products = () => {
       }
       
       const data = await response.json();
+      console.log('📦 Raw API response:', data);
       
       if (!data.data || !data.data.products || !Array.isArray(data.data.products)) {
-        console.warn('Invalid products data format:', data);
+        console.warn('❌ Invalid products data format:', data);
         setProducts([]);
       } else {
+        console.log('✅ Products loaded successfully:', data.data.products);
         setProducts(data.data.products);
       }
       
     } catch (error) {
-      console.error('Error fetching products:', error);
+      console.error('❌ Error fetching products:', error);
       setError(`Failed to load products: ${error.message}`);
       setProducts([]);
     } finally {

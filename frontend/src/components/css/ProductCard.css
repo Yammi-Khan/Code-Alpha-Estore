@@ -1,11 +1,11 @@
 /* ProductCard Component Styles - Enhanced Professional Design */
 .product-card {
-  background: #ffffff;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 50%, #f1f5f9 100%);
   border-radius: 16px;
   overflow: hidden;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  border: 1px solid #f1f3f4;
+  border: 1px solid #e2e8f0;
   position: relative;
   cursor: pointer;
   height: fit-content;
@@ -18,7 +18,8 @@
 .product-card:hover {
   transform: translateY(-6px);
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
-  border-color: #e8eaed;
+  border-color: #cbd5e1;
+  background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 50%, #e2e8f0 100%);
 }
 
 /* Product Image Section */
@@ -26,7 +27,7 @@
   height: 180px;
   overflow: hidden;
   position: relative;
-  background: linear-gradient(135deg, #fafbfc, #f1f3f4);
+  background: linear-gradient(135deg, #f8fafc, #e2e8f0);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -37,7 +38,7 @@
   height: 100%;
   object-fit: cover;
   transition: transform 0.4s ease;
-  background: #f8f9fa;
+  background: #f1f5f9;
 }
 
 .product-card:hover .product-image img {
@@ -96,6 +97,7 @@
   gap: 12px;
   flex: 1;
   justify-content: space-between;
+  background: linear-gradient(135deg, #ffffff 0%, #fafbfc 100%);
 }
 
 /* Product Name */
@@ -133,8 +135,8 @@
   align-items: center;
   margin: 0;
   padding: 10px 0;
-  border-top: 1px solid #f1f3f4;
-  border-bottom: 1px solid #f1f3f4;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .price-section {
@@ -208,14 +210,14 @@
 }
 
 .btn-secondary {
-  background: #f8f9fa;
-  color: #5f6368;
-  border: 1px solid #dadce0;
+  background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+  color: #475569;
+  border: 1px solid #cbd5e1;
 }
 
 .btn-secondary:hover {
-  background: #f1f3f4;
-  border-color: #c4c7c5;
+  background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
+  border-color: #94a3b8;
   transform: translateY(-1px);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
@@ -253,8 +255,12 @@
   display: flex;
   gap: 10px;
   padding-top: 12px;
-  border-top: 1px solid #f1f3f4;
+  border-top: 1px solid #e2e8f0;
   margin: 0;
+  background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 8px;
 }
 
 .btn-edit,
@@ -295,8 +301,12 @@
   flex-direction: column;
   gap: 6px;
   padding-top: 12px;
-  border-top: 1px solid #f1f3f4;
+  border-top: 1px solid #e2e8f0;
   font-size: 0.75rem;
+  background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 8px;
 }
 
 .stock-info,
@@ -334,13 +344,13 @@
 }
 
 .sku-value {
-  color: #5f6368;
+  color: #475569;
   font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', monospace;
-  background: #f8f9fa;
+  background: linear-gradient(135deg, #ffffff, #f8fafc);
   padding: 3px 6px;
   border-radius: 4px;
   font-size: 0.7rem;
-  border: 1px solid #e8eaed;
+  border: 1px solid #cbd5e1;
 }
 
 .date-value {
@@ -497,12 +507,13 @@
 /* Dark Mode Support - Enhanced */
 @media (prefers-color-scheme: dark) {
   .product-card {
-    background: #202124;
+    background: linear-gradient(135deg, #202124 0%, #2d3748 50%, #374151 100%);
     border-color: #3c4043;
   }
   
   .product-card:hover {
     border-color: #5f6368;
+    background: linear-gradient(135deg, #1f2937 0%, #2d3748 50%, #374151 100%);
   }
   
   .product-name {
@@ -517,19 +528,23 @@
     background: rgba(66, 133, 244, 0.9);
   }
   
+  .product-info {
+    background: linear-gradient(135deg, #1f2937 0%, #2d3748 100%);
+  }
+  
   .btn-secondary {
-    background: #3c4043;
+    background: linear-gradient(135deg, #3c4043, #4a5568);
     color: #e8eaed;
     border-color: #5f6368;
   }
   
   .btn-secondary:hover {
-    background: #5f6368;
+    background: linear-gradient(135deg, #4a5568, #5f6368);
     border-color: #80868b;
   }
   
   .sku-value {
-    background: #3c4043;
+    background: linear-gradient(135deg, #3c4043, #4a5568);
     color: #e8eaed;
     border-color: #5f6368;
   }
@@ -541,6 +556,12 @@
   .admin-actions,
   .product-details {
     border-color: #3c4043;
+    background: linear-gradient(135deg, #2d3748, #374151);
+  }
+  
+  .stock-management {
+    background: linear-gradient(135deg, #2d3748, #374151);
+    border-color: #4a5568;
   }
 }
 
@@ -623,9 +644,9 @@
   flex-direction: column;
   gap: 12px;
   padding: 16px;
-  background: #f8f9fa;
+  background: linear-gradient(135deg, #f8fafc, #f1f5f9);
   border-radius: 12px;
-  border: 1px solid #e9ecef;
+  border: 1px solid #cbd5e1;
   margin-top: 12px;
 }
 
@@ -647,8 +668,8 @@
   font-size: 1rem;
   padding: 4px 8px;
   border-radius: 6px;
-  background: #ffffff;
-  border: 1px solid #dee2e6;
+  background: linear-gradient(135deg, #ffffff, #f8fafc);
+  border: 1px solid #cbd5e1;
 }
 
 .stock-actions {
@@ -675,36 +696,36 @@
 }
 
 .btn-stock-increase {
-  background: #d4edda;
-  color: #155724;
-  border: 1px solid #c3e6cb;
+  background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+  color: #166534;
+  border: 1px solid #86efac;
 }
 
 .btn-stock-increase:hover:not(:disabled) {
-  background: #c3e6cb;
-  border-color: #b1dfbb;
+  background: linear-gradient(135deg, #bbf7d0, #86efac);
+  border-color: #4ade80;
 }
 
 .btn-stock-decrease {
-  background: #f8d7da;
-  color: #721c24;
-  border: 1px solid #f5c6cb;
+  background: linear-gradient(135deg, #fef2f2, #fecaca);
+  color: #991b1b;
+  border: 1px solid #fca5a5;
 }
 
 .btn-stock-decrease:hover:not(:disabled) {
-  background: #f5c6cb;
-  border-color: #f1b0b7;
+  background: linear-gradient(135deg, #fecaca, #fca5a5);
+  border-color: #f87171;
 }
 
 .btn-stock-set {
-  background: #d1ecf1;
-  color: #0c5460;
-  border: 1px solid #bee5eb;
+  background: linear-gradient(135deg, #ecfeff, #cffafe);
+  color: #0f766e;
+  border: 1px solid #99f6e4;
 }
 
 .btn-stock-set:hover:not(:disabled) {
-  background: #bee5eb;
-  border-color: #abdde5;
+  background: linear-gradient(135deg, #cffafe, #99f6e4);
+  border-color: #5eead4;
 }
 
 .btn-stock-increase:disabled,
@@ -716,7 +737,7 @@
 
 /* Dark mode support for stock management */
 .product-card.dark .stock-management {
-  background: #2d3748;
+  background: linear-gradient(135deg, #2d3748, #374151);
   border-color: #4a5568;
 }
 
@@ -725,25 +746,25 @@
 }
 
 .product-card.dark .stock-status .stock-amount {
-  background: #4a5568;
+  background: linear-gradient(135deg, #4a5568, #5f6368);
   border-color: #718096;
   color: #ffffff;
 }
 
 .product-card.dark .btn-stock-increase {
-  background: #22543d;
+  background: linear-gradient(135deg, #22543d, #2d5a3d);
   color: #9ae6b4;
   border-color: #38a169;
 }
 
 .product-card.dark .btn-stock-decrease {
-  background: #742a2a;
+  background: linear-gradient(135deg, #742a2a, #7c2d2d);
   color: #feb2b2;
   border-color: #e53e3e;
 }
 
 .product-card.dark .btn-stock-set {
-  background: #2a4365;
+  background: linear-gradient(135deg, #2a4365, #2d4a6b);
   color: #90cdf4;
   border-color: #3182ce;
 }

@@ -19,6 +19,7 @@ CodeAlpha_estore/
 
 ## 🎯 How to Start Your Application
 
+
 ### Option 1: One-Click Start (Recommended)
 **Windows:**
 ```bash

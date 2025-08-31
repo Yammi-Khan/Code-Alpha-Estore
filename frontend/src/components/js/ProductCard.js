@@ -116,9 +116,9 @@ const ProductCard = ({ product, onDelete, onEdit, onStockUpdate }) => {
     console.log(`🔗 Attempted URL: ${e.target.src}`);
     console.log(`📁 Product image path: ${product.image}`);
     console.log(`⚙️ API Base URL: ${config.API_BASE_URL}`);
-    console.log(`🌐 Expected full URL: ${config.API_BASE_URL}${product.image}`);
     
-    e.target.src = `https://via.placeholder.com/300x220/f5f7fa/c3cfe2?text=${encodeURIComponent(product.name)}`;
+    // Use data URL fallback image
+    e.target.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIyMCIgZmlsbD0iI2Y1ZjdmYSIvPgogIDx0ZXh0IHg9IjE1MCIgeT0iMTEwIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQiIGZpbGw9IiM2NzY3NzciIHRleHQtYW5jaG9yPSJtaWRkbGUiPkltYWdlIE5vdCBBdmFpbGFibGU8L3RleHQ+Cjwvc3ZnPg==';
   };
 
   // Truncate description based on screen size
@@ -157,13 +157,40 @@ const ProductCard = ({ product, onDelete, onEdit, onStockUpdate }) => {
   return (
     <div className="product-card" onClick={handleViewProduct}>
       {/* Product Image */}
-      <div className="product-image">
-        <img 
-          src={product.image ? `${config.API_BASE_URL}${product.image}` : `https://via.placeholder.com/300x220/f5f7fa/c3cfe2?text=${encodeURIComponent(product.name)}`} 
-          alt={product.name}
-          onError={handleImageError}
-          loading="lazy"
-        />
+      <div className="product-image" style={{ border: '2px solid blue', padding: '10px' }}>
+        <div style={{ color: 'red', fontSize: '12px' }}>
+          DEBUG: Image container for {product.name}
+        </div>
+        {(() => {
+          // Fix the double slash issue by ensuring proper URL construction
+          let imageUrl;
+          if (product.image) {
+            // Remove leading slash if present, then add it back to avoid double slashes
+            const cleanImagePath = product.image.startsWith('/') ? product.image.substring(1) : product.image;
+            imageUrl = `${config.API_BASE_URL}/${cleanImagePath}`;
+          } else {
+            imageUrl = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIyMCIgZmlsbD0iI2Y1ZjdmYSIvPgogIDx0ZXh0IHg9IjE1MCIgeT0iMTEwIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQiIGZpbGw9IiM2NzY3NzciIHRleHQtYW5jaG9yPSJtaWRkbGUiPkltYWdlIE5vdCBBdmFpbGFibGU8L3RleHQ+Cjwvc3ZnPg==';
+          }
+          
+          console.log(`🖼️ ProductCard Debug for ${product.name}:`);
+          console.log(`   Product image: ${product.image}`);
+          console.log(`   API Base URL: ${config.API_BASE_URL}`);
+          console.log(`   Clean image path: ${product.image ? (product.image.startsWith('/') ? product.image.substring(1) : product.image) : 'none'}`);
+          console.log(`   Final image URL: ${imageUrl}`);
+          console.log(`   Product object keys:`, Object.keys(product));
+          console.log(`   Product full object:`, product);
+          
+          return (
+            <img 
+              src={imageUrl}
+              alt={product.name}
+              onError={handleImageError}
+              onLoad={() => console.log(`✅ Image loaded successfully for ${product.name}:`, imageUrl)}
+              loading="lazy"
+              style={{ border: '2px solid red' }} // Add red border to see if image element exists
+            />
+          );
+        })()}
         
         {/* Product Category Badge */}
         <div className="product-category-badge">
